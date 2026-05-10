@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Mom ❤️</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  overflow-x:hidden;
+  background:#0f0715;
+  font-family:'Poppins',sans-serif;
+  color:white;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-10;
+}
+
+.title{
+  font-family:'Great Vibes',cursive;
+}
+
+.glass{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.12);
+}
+
+.hero-gradient{
+  background:
+  radial-gradient(circle at top left,#ff4d6d33,transparent 40%),
+  radial-gradient(circle at bottom right,#ff8fab33,transparent 40%);
+}
+
+.glow{
+  box-shadow:
+  0 0 30px #ff4d6d55,
+  0 0 80px #ff4d6d22;
+}
+
+.memory-card{
+  transition:0.6s;
+  transform-style:preserve-3d;
+}
+
+.memory-card:hover{
+  transform:
+  rotateY(10deg)
+  rotateX(10deg)
+  scale(1.03);
+}
+
+.floating{
+  animation:floating 5s ease-in-out infinite;
+}
+
+@keyframes floating{
+  0%,100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-20px);
+  }
+}
+
+.type-glow{
+  text-shadow:
+  0 0 20px #ff8fab,
+  0 0 40px #ff4d6d;
+}
+
+.heart{
+  position:absolute;
+  pointer-events:none;
+  animation:fly 5s linear forwards;
+}
+
+@keyframes fly{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-300px) scale(2);
+  }
+}
+
+.story-panel{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:80px 20px;
+}
+
+.big-text{
+  font-size:clamp(4rem,12vw,10rem);
+  line-height:1;
+}
+
+.gradient-text{
+  background:linear-gradient(to right,#ffccd5,#ff4d6d);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.music-btn{
+  transition:0.4s;
+}
+
+.music-btn:hover{
+  transform:scale(1.1);
+}
+
+.photo-frame{
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+}
+
+.photo-frame::before{
+  content:'';
+  position:absolute;
+  inset:-3px;
+  background:linear-gradient(45deg,#ff4d6d,#ffccd5,#ff8fab);
+  z-index:-1;
+  filter:blur(20px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Three.js Background -->
+<canvas id="bg"></canvas>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mp3">
+</audio>
+
+<button id="musicBtn"
+class="music-btn fixed top-6 right-6 z-50 glass px-5 py-3 rounded-full text-white glow">
+🎵 Play Music
+</button>
+
+<!-- HERO -->
+<section class="story-panel hero-gradient relative overflow-hidden">
+
+<div class="max-w-6xl mx-auto text-center">
+
+<div class="floating inline-block mb-8">
+  <div class="glass glow px-8 py-4 rounded-full text-pink-200">
+    Made With Love ❤️
+  </div>
+</div>
+
+<h1 class="title big-text gradient-text mb-8">
+  Mom
+</h1>
+
+<div id="typewriter"
+class="text-2xl md:text-4xl max-w-4xl mx-auto font-light leading-relaxed text-pink-100 type-glow">
+</div>
+
+<button id="openJourney"
+class="mt-16 px-10 py-5 rounded-full bg-pink-500 hover:bg-pink-400 transition text-xl glow">
+✨ Begin The Journey
+</button>
+
+</div>
+
+</section>
+
+<!-- CINEMATIC SECTION -->
+<section class="story-panel">
+
+<div class="grid md:grid-cols-2 gap-20 items-center max-w-6xl mx-auto">
+
+<div>
+  <h2 class="title text-7xl gradient-text mb-8">
+    Every Hug
+  </h2>
+
+  <p class="text-2xl leading-loose text-pink-100">
+    Every smile. Every late night. Every sacrifice.
+    You built my world with love before I even understood it.
+  </p>
+</div>
+
+<div class="photo-frame glass p-6 floating">
+
+<img
+src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop"
+class="rounded-3xl w-full h-[500px] object-cover"
+/>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MEMORY CARDS -->
+<section class="story-panel">
+
+<div class="max-w-7xl mx-auto">
+
+<h2 class="title text-center text-7xl gradient-text mb-20">
+  Moments I Never Forget
+</h2>
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<div class="memory-card glass rounded-[40px] p-10 glow">
+
+<div class="text-6xl mb-6">🌸</div>
+
+<h3 class="text-4xl mb-6 font-semibold">
+Your Care
+</h3>
+
+<p class="text-pink-100 text-lg leading-9">
+You always cared for me before yourself.
+That kind of love is rare.
+</p>
+
+</div>
+
+<div class="memory-card glass rounded-[40px] p-10 glow">
+
+<div class="text-6xl mb-6">💖</div>
+
+<h3 class="text-4xl mb-6 font-semibold">
+Your Love
+</h3>
+
+<p class="text-pink-100 text-lg leading-9">
+Your hugs fixed things no words ever could.
+</p>
+
+</div>
+
+<div class="memory-card glass rounded-[40px] p-10 glow">
+
+<div class="text-6xl mb-6">✨</div>
+
+<h3 class="text-4xl mb-6 font-semibold">
+Your Strength
+</h3>
+
+<p class="text-pink-100 text-lg leading-9">
+You taught me how to stand back up every time.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+<section class="story-panel relative overflow-hidden">
+
+<div class="text-center max-w-5xl mx-auto">
+
+<h2 class="title text-[9vw] gradient-text leading-none mb-10">
+Thank You
+</h2>
+
+<p class="text-3xl md:text-5xl text-pink-100 leading-relaxed font-light">
+You are not just my mother.
+You are my safest place,
+my biggest blessing,
+and my forever home ❤️
+</p>
+
+<button id="surpriseBtn"
+class="mt-16 px-12 py-5 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 text-2xl glow">
+💌 One Final Surprise
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+gsap.registerPlugin(ScrollTrigger);
+
+// TYPEWRITER
+const text =
+"Some superheroes don't wear capes. They are called Mom.";
+
+let i=0;
+
+function typeWriter(){
+
+  if(i<text.length){
+
+    document.getElementById("typewriter").innerHTML += text.charAt(i);
+
+    i++;
+
+    setTimeout(typeWriter,45);
+
+  }
+
+}
+
+typeWriter();
+
+// MUSIC
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+let playing = false;
+
+musicBtn.onclick = ()=>{
+
+  if(!playing){
+
+    music.play();
+    musicBtn.innerHTML = "🔇 Pause Music";
+
+  }else{
+
+    music.pause();
+    musicBtn.innerHTML = "🎵 Play Music";
+
+  }
+
+  playing = !playing;
+
+};
+
+// SCROLL ANIMATIONS
+gsap.utils.toArray(".memory-card").forEach((card,i)=>{
+
+  gsap.from(card,{
+    opacity:0,
+    y:100,
+    duration:1,
+    delay:i*0.2,
+    scrollTrigger:{
+      trigger:card,
+      start:"top 85%"
+    }
+  });
+
+});
+
+// BUTTON
+document.getElementById("openJourney").onclick = ()=>{
+
+  window.scrollTo({
+    top:window.innerHeight,
+    behavior:"smooth"
+  });
+
+  confetti({
+    particleCount:200,
+    spread:120
+  });
+
+};
+
+// FINAL SURPRISE
+document.getElementById("surpriseBtn").onclick = ()=>{
+
+  confetti({
+    particleCount:500,
+    spread:360,
+    ticks:300
+  });
+
+  alert("I Love You Mom ❤️");
+
+};
+
+// FLOATING HEARTS
+document.addEventListener("mousemove",(e)=>{
+
+  const heart=document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML="❤️";
+
+  heart.style.left=e.pageX+"px";
+  heart.style.top=e.pageY+"px";
+
+  heart.style.fontSize=Math.random()*20+10+"px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },5000);
+
+});
+
+// THREE JS BACKGROUND
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.getElementById('bg'),
+alpha:true
+});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+camera.position.z = 5;
+
+const geometry = new THREE.BufferGeometry();
+
+const vertices = [];
+
+for(let i=0;i<5000;i++){
+
+  vertices.push(
+    (Math.random()-0.5)*10,
+    (Math.random()-0.5)*10,
+    (Math.random()-0.5)*10
+  );
+
+}
+
+geometry.setAttribute(
+'position',
+new THREE.Float32BufferAttribute(vertices,3)
+);
+
+const material = new THREE.PointsMaterial({
+size:0.015,
+color:0xff8fab
+});
+
+const particles = new THREE.Points(geometry,material);
+
+scene.add(particles);
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  particles.rotation.y += 0.0008;
+  particles.rotation.x += 0.0003;
+
+  renderer.render(scene,camera);
+
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+
+  camera.aspect = window.innerWidth/window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth,window.innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>
